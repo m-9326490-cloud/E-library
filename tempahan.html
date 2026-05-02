@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <title>Tempahan Bilik | E-Library ATX</title>
+    <style>
+	body {
+    /* Ganti #2a5298 dengan kod warna biru logo anda */
+    background: linear-gradient(135deg, #2a5298 0%, #1e3c72 100%);
+    background-attachment: fixed; /* Supaya warna tidak lari bila skrin panjang */
+    font-family: 'Segoe UI', sans-serif;
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+        body { background: #f0f4f8; font-family: 'Segoe UI', sans-serif; padding: 40px 20px; display: flex; justify-content: center; }
+        .container { background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); width: 100%; max-width: 800px; }
+        .nav-top { display: flex; justify-content: space-between; margin-bottom: 30px; }
+        .btn-nav { padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 13px; color: white; background: #6c757d; transition: 0.3s; }
+        .btn-logout { background: #dc3545; }
+        .btn-nav:hover { opacity: 0.8; }
+
+        h2 { color: #333; text-align: center; margin-bottom: 30px; text-transform: uppercase; letter-spacing: 1px; }
+        
+        .grid-form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 600px; margin: 0 auto 30px; }
+        label { font-size: 13px; color: #666; font-weight: bold; display: block; margin-bottom: 8px; }
+        input { width: 100%; padding: 12px; border: 2px solid #eef2f7; border-radius: 8px; box-sizing: border-box; outline: none; }
+        input:focus { border-color: #2a5298; }
+
+        .btn-group { display: flex; gap: 15px; justify-content: center; margin-bottom: 40px; }
+        .btn-tempah { background: #28a745; border: none; padding: 12px 25px; border-radius: 8px; color: white; font-weight: bold; cursor: pointer; min-width: 150px; }
+        
+        .table-container { border-radius: 12px; overflow: hidden; border: 1px solid #eef2f7; }
+        table { width: 100%; border-collapse: collapse; font-size: 14px; }
+        th { background: #2a5298; color: white; padding: 15px; }
+        td { border-bottom: 1px solid #eef2f7; padding: 12px; text-align: center; color: #444; }
+        .btn-delete { background: #ff4d4d; color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="nav-top">
+            <a href="daftar.html" class="btn-nav">← Ke Pendaftaran</a>
+            <a href="lamanindex.html" class="btn-nav btn-logout">Log Keluar</a>
+        </div>
+<!-- Tambah di dalam <div class="container"> -->
+<div style="text-align: center; margin-bottom: 20px;">
+    <img src="logo.jpeg" alt="Logo" style="width: 80px; height: auto;">
+</div>
+        <h2>Tempahan Bilik</h2>
+
+        <div class="grid-form">
+            <div class="input-group">
+                <label>ID Pengguna</label>
+                <input type="text" id="userID" placeholder="Masukkan ID anda">
+            </div>
+            <div class="input-group">
+                <label>Tarikh</label>
+                <input type="date" id="tarikh">
+            </div>
+            <div class="input-group">
+                <label>Masa Mula</label>
+                <input type="time" id="masaMula">
+            </div>
+            <div class="input-group">
+                <label>Masa Tamat</label>
+                <input type="time" id="masaTamat">
+            </div>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn-tempah" onclick="tambahTempahan()">Tambah Tempahan</button>
+        </div>
+
+        <div class="table-container">
+            <table id="jadualTempahan">
+                <thead>
+                    <tr>
+                        <th>ID User</th>
+                        <th>Tarikh</th>
+                        <th>Masa Mula</th>
+                        <th>Masa Tamat</th>
+                        <th>Tindakan</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        let senaraiTempahan = JSON.parse(localStorage.getItem('dataTempahanE-Library')) || [];
+        let senaraiPengguna = JSON.parse(localStorage.getItem('dataE-Library')) || [];
+
+        window.onload = paparkanJadual;
+
+        function tambahTempahan() {
+            const id = document.getElementById('userID').value.trim();
+            const tarikh = document.getElementById('tarikh').value;
+            const mula = document.getElementById('masaMula').value;
+            const tamat = document.getElementById('masaTamat').value;
+
+            const userWujud = senaraiPengguna.find(u => u.id.toString() === id);
+
+            if (!userWujud) {
+                alert("ID tidak dijumpai! Sila daftar dahulu.");
+                return;
+            }
+
+            if (!tarikh || !mula || !tamat) {
+                alert("Sila lengkapkan maklumat!");
+                return;
+            }
+
+            senaraiTempahan.push({ id, tarikh, mula, tamat });
+            localStorage.setItem('dataTempahanE-Library', JSON.stringify(senaraiTempahan));
+
+            alert("Tempahan Disimpan!");
+            paparkanJadual();
+            kosongkanInput();
+        }
+
+        function paparkanJadual() {
+            const tbody = document.querySelector('#jadualTempahan tbody');
+            tbody.innerHTML = ""; 
+            senaraiTempahan.forEach((t, index) => {
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td>${t.id}</td>
+                    <td>${t.tarikh}</td>
+                    <td>${t.mula}</td>
+                    <td>${t.tamat}</td>
+                    <td><button class="btn-delete" onclick="padamTempahan(${index})">Padam</button></td>
+                `;
+            });
+        }
+
+        function padamTempahan(index) {
+            if(confirm("Padam tempahan ini?")) {
+                senaraiTempahan.splice(index, 1);
+                localStorage.setItem('dataTempahanE-Library', JSON.stringify(senaraiTempahan));
+                paparkanJadual();
+            }
+        }
+
+        function kosongkanInput() {
+            document.getElementById('userID').value = "";
+            document.getElementById('tarikh').value = "";
+            document.getElementById('masaMula').value = "";
+            document.getElementById('masaTamat').value = "";
+        }
+    </script>
+</body>
+</html>
+

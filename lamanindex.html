@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log Masuk | Sistem E-Library</title>
+    <style>
+        /* Gaya CSS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            /* Gunakan warna pastel yang sangat lembut */
+            background-color: #f0f4f8; 
+            /* Atau jika mahu gradient yang sangat soft */
+            background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Pastikan kotak login (container) ada bayang yang sangat halus supaya nampak 'soft' */
+        .login-container {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 20px; /* Bucu lebih bulat nampak lebih mesra/soft */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05); /* Bayang lebih nipis */
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        /* Gaya untuk container logo */
+        .logo-container {
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Gaya untuk saiz gambar logo */
+        .main-logo {
+            width: 100px; 
+            height: auto; 
+            border-radius: 10px; 
+        }
+
+        .system-name {
+            font-size: 24px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e1e1e1;
+            border-radius: 8px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: #2a5298;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-block; /* Fixed for anchor tags acting as buttons */
+        }
+
+        .btn-login {
+            background: #2a5298;
+            color: white;
+        }
+
+        .btn-login:hover {
+            background: #1e3c72;
+        }
+
+        .btn-register {
+            background: #f8f9fa;
+            color: #2a5298;
+            border: 2px solid #2a5298;
+        }
+
+        .btn-register:hover {
+            background: #e9ecef;
+        }
+
+        .footer-text {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="logo-container">
+            <img src="logo.jpeg" alt="Logo Sistem" class="main-logo">
+        </div>
+
+        <h1 class="system-name">System E-Library</h1>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="username">Nama Pengguna</label>
+                <input type="text" id="username" name="username" placeholder="Contoh: user23" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Kata Laluan</label>
+                <input type="password" id="password" placeholder="****" required>
+            </div>
+
+            <div class="btn-group">
+                <button type="submit" class="btn btn-login">Log Masuk</button>
+                <a href="daftar.html" class="btn btn-register text-center">Daftar Pengguna</a>
+            </div>
+        </form>
+
+        <p class="footer-text">© 2026 Sistem Pengurusan E-Library</p>
+        
+        <div style="margin-top: 15px; border-top: 1px solid #eee; padding-top: 10px;">
+            <a href="manualpengguna.pdf" target="_blank" style="font-size: 13px; color: #2a5298; text-decoration: none; font-weight: bold;">
+                📖Manual Pengguna (klik disini)
+            </a>
+        </div>
+    </div> 
+	<script>
+        document.getElementById('loginForm').addEventListener('submit', function(event) {
+            // 1. Stop the page from refreshing automatically
+            event.preventDefault(); 
+
+            // 2. Grab what the user typed in
+            const typedUsername = document.getElementById('username').value;
+            const typedPassword = document.getElementById('password').value;
+
+            // --- YOUR NEW "DATABASE" OF USERS ---
+            // This is a list (array) of all allowed users. 
+            // You are using the Nama (mimi) as the username and the ID (1002) as the password!
+            const usersDatabase = [
+                { username: "mimi", password: "1002" },
+				{ username: "danny", password: "1003" },
+				{ username: "syida", password: "1004" },
+                { username: "user23", password: "mySecretPassword123" }
+                // You can keep adding more users here as you register them!
+                // Example: { username: "ali", password: "1003" }
+				
+            ];
+            // ------------------------------------------------
+
+            // 3. Check if the typed info matches ANY user in our database list
+            let loginSuccess = false;
+
+            for (let i = 0; i < usersDatabase.length; i++) {
+                if (typedUsername === usersDatabase[i].username && typedPassword === usersDatabase[i].password) {
+                    loginSuccess = true;
+                    break; // We found a match, stop looking!
+                }
+            }
+
+            // 4. Grant or Deny Access
+            if (loginSuccess === true) {
+                // Success! Send them to the dashboard/tempahan page
+                window.location.href = "tempahan.html";
+            } else {
+                // Denied! Wrong username or password
+                alert("Ralat: Nama Pengguna atau Kata Laluan salah!");
+            }
+        });
+    </script>
+</body>
+</html>
